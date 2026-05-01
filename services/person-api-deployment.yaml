@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: person-api-deployment
+  labels:
+    app: person-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: person-api
+  template:
+    metadata:
+      labels:
+        app: person-api
+    spec:
+      containers:
+        - name: person-api
+          image: williamdasflores/person-api:1.1.0
+          ports:
+            - containerPort: 3000

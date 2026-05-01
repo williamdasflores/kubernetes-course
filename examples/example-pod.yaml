@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-server
+  labels:
+    app: color-api
+    tier: backend
+  spec: ....

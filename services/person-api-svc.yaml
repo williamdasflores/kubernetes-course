@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: person-api-clusterip
+  labels:
+    app: person-api
+spec:
+  type: ClusterIP
+  selector:
+    app: person-api
+  ports:
+    - port: 80
+      targetPort: 3000

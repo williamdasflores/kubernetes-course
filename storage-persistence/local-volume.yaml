@@ -1,0 +1,92 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-volume-node
+spec:
+  capacity:
+    storage: 100Mi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local-storage
+  local:
+    path: /mount/disk/local
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+          - key:  kubernetes.io/hostname
+            operator: In
+            values: ["minikube"]
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: local-volume-node-claim
+spec:
+  resources:
+    requests:
+      storage: 100Mi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-storage
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: local-vol-1
+  labels:
+    name: local-vol-1
+spec:
+  containers:
+    - name: local-vol
+      image: busybox:1.36.1
+      command:
+        - 'sh'
+        - '-c'
+        - 'sleep 3600'
+      resources:
+        limits:
+          memory: '128Mi'
+          cpu: '200m'
+      volumeMounts:
+        - name:  local-volume
+          mountPath: /mount/local
+  
+  volumes:
+    - name: local-volume
+      persistentVolumeClaim:
+        claimName: local-volume-node-claim
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: local-vol-2
+  labels:
+    name: local-vol-2
+spec:
+  containers:
+    - name: local-vol
+      image: busybox:1.36.1
+      command:
+        - 'sh'
+        - '-c'
+        - 'sleep 3600'
+      resources:
+        limits:
+          memory: '128Mi'
+          cpu: '200m'
+      volumeMounts:
+        - name:  local-volume
+          mountPath: /mount/local
+  
+  volumes:
+    - name: local-volume
+      persistentVolumeClaim:
+        claimName: local-volume-node-claim
+

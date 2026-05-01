@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: person-api
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: person-api
+    matchExpressions:
+      - key: managed
+        operator: Exists
+  template:
+    metadata:
+      labels:
+        app: person-api
+        environment: local
+        tier: backend
+        managed: 'deployment'
+    spec:
+      containers:
+        - name:  person-api
+          image: williamdasflores/person-api:1.1.0
+          ports:
+            - containerPort: 80

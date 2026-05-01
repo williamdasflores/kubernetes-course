@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: person-api
+  labels:
+    name: person-api
+spec:
+  containers:
+    - name: person-api-container 
+      image: williamdasflores/person-api:1.1.0
+      resources:
+        requests:
+          cpu: '150m'
+          memory: '128Mi'
+        limits:
+          cpu: '1'
+          memory: '1Gi'
+      ports:
+        - containerPort: 80
